@@ -22,7 +22,7 @@ const AdminLogin = ({ onLogin }: AdminLoginProps) => {
 
   // Hardcoded credentials - in production, these should be environment variables
   const ADMIN_USERNAME = "admin"
-  const ADMIN_PASSWORD = "cumun2024"
+  const ADMIN_PASSWORD = "cumun2025"
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
