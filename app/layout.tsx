@@ -5,9 +5,11 @@ import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.app',
+  title: 'CUMUN ADMIN',
+  description: 'Admin panel for CUMUN website',
+  generator: 'Next.js',
+  applicationName: 'CUMUN ADMIN',
+  keywords: ['CUMUN', 'Admin', 'Dashboard', 'Next.js', 'React'],
 }
 
 export default function RootLayout({
