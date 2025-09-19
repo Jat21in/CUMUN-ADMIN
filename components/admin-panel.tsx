@@ -14,7 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/components/ui/use-toast" // Import useToast
 import { Mail, Calendar, Search, Download, AlertTriangle, Eye, RefreshCw, X, Loader2 } from "lucide-react"
 import { motion } from "framer-motion"
-
+import AnalyticsDashboard from "./analytics-dashboard"
 import EmailManagement from "./email-management" // Fixed the typo in filename
 
 // Committee and Country Configuration
@@ -497,22 +497,17 @@ const AdminPanel = () => {
 
         {/* Main Content */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-4">
+            <TabsTrigger value="analytics">Analytics</TabsTrigger>
             <TabsTrigger value="registrations">Registrations</TabsTrigger>
             <TabsTrigger value="allocations">Allocations</TabsTrigger>
             <TabsTrigger value="emails">Email Management</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="emails" className="space-y-6">
-            <EmailManagement
-              registrations={registrations}
-              allocations={Object.fromEntries(
-                registrations.map((r) => [r._id, { committee: r.allocatedCommittee, country: r.allocatedCountry }]),
-              )}
-            />
+          <TabsContent value="analytics" className="space-y-6">
+            <AnalyticsDashboard registrations={registrations} committees={COMMITTEES} />
           </TabsContent>
 
-          {/* Registrations Tab */}
           <TabsContent value="registrations" className="space-y-6">
             {/* Duplicate Alert */}
             {stats.duplicates > 0 && (
